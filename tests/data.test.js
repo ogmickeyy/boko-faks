@@ -1,6 +1,8 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {seedSuppliers,totals,validateSupplier,riskLabel} from '../src/data.js';
-test('aggregate figures reconcile with suppliers and selected period',()=>{const s=seedSuppliers(()=>0.5); const t=totals(s);assert.equal(t.spend,s.reduce((n,x)=>n+x.spend,0));assert.equal(totals(s,'quarter').spend,t.spend/4);assert.equal(t.high,2);assert.ok(t.savings>0&&t.savings<t.spend);});
-test('records reject invalid financial values and risk scores',()=>{const s=seedSuppliers(()=>0.5)[0];assert.throws(()=>validateSupplier({...s,spend:-1}));assert.throws(()=>validateSupplier({...s,risk:101}));assert.throws(()=>validateSupplier({...s,name:''}));assert.equal(validateSupplier(s),s);});
+import {seedSuppliers,totals,validateSupplier,riskLabel,financialRisk,recalculateRisks} from '../src/data.js';
+test('aggregate figures reconcile with suppliers and selected period',()=>{const s=seedSuppliers(()=>0.5); const t=totals(s);assert.equal(t.spend,s.reduce((n,x)=>n+x.spend,0));assert.equal(totals(s,'quarter').spend,t.spend/4);assert.equal(t.high,s.filter(x=>x.risk>=65).length);assert.ok(t.savings>0&&t.savings<t.spend);});
+test('records reject invalid financial values and performance scores',()=>{const s=seedSuppliers(()=>0.5)[0];assert.throws(()=>validateSupplier({...s,spend:-1}));assert.throws(()=>validateSupplier({...s,delivery:101}));assert.throws(()=>validateSupplier({...s,name:''}));assert.equal(validateSupplier(s),s);});
+test('financial risk combines concentration and contract exposure with bounded points',()=>{const s={spend:10,contractValue:15};assert.equal(financialRisk(s,[s,{spend:90}]).score,44);assert.equal(financialRisk({spend:0,contractValue:0},[{spend:0}]).score,0);assert.equal(financialRisk({spend:0,contractValue:100},[{spend:0}]).score,40);assert.equal(financialRisk({spend:100,contractValue:1000},[{spend:100}]).score,100);});
+test('changes recalculate all suppliers and ignore manually stored risk',()=>{const s=[{spend:10,contractValue:15,risk:99},{spend:90,contractValue:0,risk:99}];recalculateRisks(s);assert.equal(s[0].risk,44);s[1].spend=190;recalculateRisks(s);assert.equal(s[0].risk,32);});
 test('risk thresholds match dashboard labels',()=>{assert.equal(riskLabel(34),'Low risk');assert.equal(riskLabel(35),'Moderate risk');assert.equal(riskLabel(65),'High risk');});
