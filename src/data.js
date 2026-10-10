@@ -2,6 +2,11 @@ export const euro = value => new Intl.NumberFormat('en-IE', {style:'currency',cu
 export const compact = value => '€'+(value/1e6).toFixed(1)+'M';
 export const riskLabel = score => score >= 65 ? 'High risk' : score >= 35 ? 'Moderate risk' : 'Low risk';
 export const entityTypes=['Joint-stock company','Private company','Limited liability company','Public enterprise'];
+export function applyHighRiskExample(records){
+ const supplier=records.find(s=>s.name==='Dell Technologies');
+ if(supplier&&!supplier.highRiskExampleV1){Object.assign(supplier,{revenue:100000000,netProfit:-20000000,expenses:120000000,liabilities:150000000,debt:90000000,employees:1250,creditScore:20,entityType:'Private company',status:supplier.generatedAt?'Outdated':supplier.status,highRiskExampleV1:true});}
+ return records;
+}
 export function creditRating(score){return score>=85?'AAA':score>=70?'AA':score>=55?'A':score>=40?'BBB':score>=25?'BB':'B';}
 export function creditStanding(score){return score>=70?'Strong':score>=40?'Fair':'Weak';}
 export function ensureFinancials(records,random=Math.random){
