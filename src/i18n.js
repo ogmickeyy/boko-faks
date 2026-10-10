@@ -1,4 +1,5 @@
 const messages = {
+  'Lead Buyer (NT/IT)':'Главен набавувач (NT/IT)','Review note':'Прегледај белешка','Delete note':'Избриши белешка','Delete this note?':'Да се избрише оваа белешка?','Note deleted.':'Белешката е избришана.','Write a note before saving.':'Напишете белешка пред да ја зачувате.','No saved notes yet.':'Сè уште нема зачувани белешки.','Earlier note':'Претходна белешка',
   'Dashboard':'Преглед','Suppliers':'Добавувачи','Battle Cards':'Картички за добавувачи','Contracts':'Договори','Reports':'Извештаи','Settings':'Поставки',
   'Procurement':'Набавки','Intelligence':'и анализа','Procurement Intelligence':'Анализа на набавки','PROCUREMENT INTELLIGENCE':'АНАЛИЗА НА НАБАВКИ','WORKSPACE':'РАБОТЕН ПРОСТОР','Workspace':'Работен простор',
   'Procurement team':'Тим за набавки','Suppliers & contracts':'Добавувачи и договори','Supplier profile':'Профил на добавувач','Saved on this device':'Зачувано на овој уред',
