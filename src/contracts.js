@@ -1,5 +1,16 @@
 export const contractTypes=['Equipment supply','Software subscription','Maintenance & support','Professional services'];
-export function ensureContracts(suppliers,random=Math.random){for(const s of suppliers){if(s.contractsVersion===2&&Array.isArray(s.contracts))continue;s.contracts=[];for(let year=2023;year<=2026;year++){const count=1+Math.floor(random()*(year-2023+3));for(let i=0;i<count;i++){const month=year===2023?10+Math.floor(random()*3):1+Math.floor(random()*(year===2026?9:12));const day=year===2023&&month===10?10+Math.floor(random()*19):1+Math.floor(random()*28);s.contracts.push({id:s.id+'-contract-'+year+'-'+i,reference:'CT-'+year+'-'+s.id.replace(/[^a-z0-9]/gi,'').slice(-8).toUpperCase()+'-'+(i+1),type:contractTypes[Math.floor(random()*4)],value:Math.floor(5+random()*95)*100000,signedDate:year+'-'+String(month).padStart(2,'0')+'-'+String(day).padStart(2,'0'),endDate:(year+2)+'-'+String(month).padStart(2,'0')+'-'+String(day).padStart(2,'0')});}}s.contractsVersion=2;}return suppliers;}
+export function ensureContracts(suppliers,random=Math.random){
+ if(!suppliers.length)return suppliers;
+ if(suppliers.every(s=>s.contractsVersion===3&&Array.isArray(s.contracts)))return suppliers;
+ if(suppliers.some(s=>s.contractsVersion===3)){suppliers.forEach(s=>{if(s.contractsVersion!==3){s.contracts=[];s.contractsVersion=3;}});return suppliers;}
+ const counts=[8,12,10,15];
+ suppliers.forEach(s=>{s.contracts=[];s.contractsVersion=3;});
+ let index=0;
+ for(let y=0;y<counts.length;y++){const year=2023+y;for(let i=0;i<counts[y];i++){
+ const s=suppliers[index++%suppliers.length];const month=year===2023?10+Math.floor(random()*3):1+Math.floor(random()*(year===2026?9:12));const day=year===2023&&month===10?10+Math.floor(random()*19):1+Math.floor(random()*28);
+ s.contracts.push({id:s.id+'-contract-'+year+'-'+i,reference:'CT-'+year+'-'+String(i+1).padStart(3,'0'),type:contractTypes[Math.floor(random()*4)],value:Math.floor(5+random()*95)*100000,signedDate:year+'-'+String(month).padStart(2,'0')+'-'+String(day).padStart(2,'0'),endDate:(year+2)+'-'+String(month).padStart(2,'0')+'-'+String(day).padStart(2,'0')});
+ }}return suppliers;
+}
 export function filterContracts(records,year='all',type='all',query=''){const term=query.trim().toLocaleLowerCase();return records.filter(c=>(year==='all'||c.signedDate.startsWith(year))&&(type==='all'||c.type===type)&&(!term||c.supplierName.toLocaleLowerCase().includes(term)||c.reference.toLocaleLowerCase().includes(term)));}
 export function signedContracts(suppliers){return suppliers.flatMap(s=>(s.contracts||[]).map(c=>({...c,supplierName:s.name}))).filter(c=>c.signedDate>='2023-10-10'&&c.signedDate<='2026-10-10').sort((a,b)=>b.signedDate.localeCompare(a.signedDate));}
 export function contractSummary(records){return {count:records.length,value:records.reduce((n,c)=>n+c.value,0),types:new Set(records.map(c=>c.type)).size};}
