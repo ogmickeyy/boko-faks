@@ -38,4 +38,9 @@ Push this folder as the root of a GitHub repository. Import the repository into 
 ## Sample-data semantics
 
 Risk: low below 35, moderate 35–64, high 65+. Savings estimates are annual spend multiplied by each supplier's savings target. The month and quarter dashboard filters divide annual spending and savings by 12 and 4; they are estimates, not transaction-level accounting. The monthly chart distributes annual spending across 12 randomized weights which sum to the supplier's annual spend. Editing a supplier marks an existing battle card outdated; generating it refreshes the timestamp. Names are references for the demo, not endorsements or verified company performance.
-`nRisk scores are calculated using a fictional classroom model: min(spend share / 25%, 1) × 60 + min(contract value / annual spend / 3, 1) × 40, rounded to a whole number. Zero spend with a positive contract contributes 40 contract exposure points. All supplier scores recalculate when financial records change. Supplier names are unchanged; all financial data remains randomized and fictional.
+
+## Fictional company finances and risk
+
+Company revenue, net profit, expenses, liabilities, debt, employee count, credit score and legal form are fictional randomized values. Existing records receive these fields once without changing names or notes. Credit standing and the letter rating are derived from the editable credit score. Debt is part of liabilities and cannot exceed them.
+
+Risk uses profit margin (25 points; zero risk at 15% margin, maximum at -15%), expense/revenue ratio (20 points; zero at 70%, maximum at 110%), liabilities/revenue (25 points; maximum at 120%), debt/revenue (20 points; maximum at 80%), and credit score (10 points; higher credit means lower risk). Contributions are clamped to their bounds and the total rounded to 0–100. At zero revenue, positive obligations or expenses receive maximum points for the relevant ratio. Employees and entity type do not affect the score. This classroom model is fictional, not a real credit assessment.
