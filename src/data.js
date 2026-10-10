@@ -1,3 +1,4 @@
+import {validateContracts} from './contracts.js';
 export const euro = value => new Intl.NumberFormat('en-IE', {style:'currency',currency:'EUR',maximumFractionDigits:0}).format(value);
 export const compact = value => '€'+(value/1e6).toFixed(1)+'M';
 export const riskLabel = score => score >= 65 ? 'High risk' : score >= 35 ? 'Moderate risk' : 'Low risk';
@@ -40,6 +41,7 @@ export function totals(suppliers,period='year') {
  return {spend:suppliers.reduce((n,s)=>n+s.spend*factor,0),savings:suppliers.reduce((n,s)=>n+s.spend*s.savingsRate/100*factor,0),high:suppliers.filter(s=>s.risk>=65).length,count:suppliers.length};
 }
 export function validateSupplier(s) {
+ if(s.contracts!==undefined)validateContracts(s.contracts);
  if(!s.name?.trim()) throw new Error('Supplier name is required.');
  for(const key of ['spend','contractValue']) if(!Number.isFinite(s[key])||s[key]<0) throw new Error('Spend and contract value must be positive numbers or zero.');
  for(const key of ['delivery','quality','service','savingsRate']) if(!Number.isFinite(s[key])||s[key]<0||s[key]>100) throw new Error('Scores and percentages must be between 0 and 100.');
